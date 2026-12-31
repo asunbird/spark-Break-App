@@ -1,6 +1,6 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef } from 'react';
-import { colorAt, lerpColor } from '../engine/colorSystem.js';
-import { createComposition, createShape } from '../engine/composition.js';
+import { lerpColor } from '../engine/colorSystem.js';
+import { colorAt, createComposition, createShape } from '../engine/composition.js';
 import {
   addDragSpark,
   addHarmonicShape,
