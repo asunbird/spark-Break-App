@@ -1,0 +1,207 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.brand-mark,
+.palette-label {
+  position: fixed;
+  z-index: 2;
+  color: rgba(246, 242, 237, 0.72);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  pointer-events: none;
+}
+
+.brand-mark {
+  top: 30px;
+  left: 32px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  &__spark {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 18px;
+    line-height: 1;
+  }
+}
+
+.palette-label {
+  top: 34px;
+  right: 32px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: $muted;
+  letter-spacing: 0.1em;
+
+  &__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    box-shadow: 0 0 12px currentColor;
+  }
+}
+
+.control-hud {
+  @include glass-surface;
+  position: fixed;
+  z-index: 4;
+  bottom: max(30px, env(safe-area-inset-bottom));
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px;
+  border-color: color-mix(in srgb, var(--ui-tint) 30%, rgba(255, 255, 255, 0.1));
+  border-radius: 18px;
+  transform: translateX(-50%);
+  transition: border-color 400ms ease;
+}
+
+.hud-button {
+  position: relative;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 12px;
+  color: color-mix(in srgb, var(--ui-tint) 76%, white);
+  background: transparent;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease, transform 180ms $ease-out;
+
+  &:hover,
+  &:focus-visible {
+    color: white;
+    background: rgba(255, 255, 255, 0.11);
+    outline: none;
+  }
+
+  &:active {
+    transform: scale(0.91);
+  }
+
+  &--active {
+    color: white;
+    background: color-mix(in srgb, var(--ui-tint) 22%, transparent);
+  }
+}
+
+.hud-divider {
+  width: 1px;
+  height: 21px;
+  margin: 0 4px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.hud-tooltip {
+  position: absolute;
+  bottom: calc(100% + 13px);
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: max-content;
+  padding: 8px 10px;
+  border: 1px solid $glass-border;
+  border-radius: 9px;
+  color: $ink;
+  background: rgba(24, 24, 31, 0.82);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 5px);
+  transition: opacity 150ms ease, transform 150ms ease;
+  backdrop-filter: blur(12px);
+
+  kbd {
+    padding: 2px 5px;
+    border-radius: 4px;
+    color: rgba(255, 255, 255, 0.62);
+    background: rgba(255, 255, 255, 0.1);
+    font: inherit;
+    font-size: 9px;
+  }
+}
+
+.hud-button:hover .hud-tooltip,
+.hud-button:focus-visible .hud-tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.onboarding {
+  position: fixed;
+  z-index: 2;
+  bottom: 111px;
+  left: 50%;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 12px;
+  letter-spacing: 0.035em;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 600ms ease, transform 600ms $ease-out;
+  animation: prompt-arrive 900ms $ease-out both;
+
+  &--hidden {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+}
+
+@keyframes prompt-arrive {
+  from { opacity: 0; transform: translate(-50%, 8px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@media (max-width: 520px) {
+  .brand-mark {
+    top: 22px;
+    left: 20px;
+  }
+
+  .palette-label {
+    top: 26px;
+    right: 20px;
+    font-size: 9px;
+  }
+
+  .control-hud {
+    bottom: max(20px, env(safe-area-inset-bottom));
+    gap: 1px;
+    padding: 6px;
+    border-radius: 15px;
+  }
+
+  .hud-button {
+    width: 39px;
+    height: 40px;
+  }
+
+  .hud-button svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .onboarding {
+    bottom: 92px;
+    white-space: nowrap;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
